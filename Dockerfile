@@ -1,10 +1,7 @@
 # Build gst-plugins-spotify (required by Mopidy-Spotify)
-FROM rust:1.92-alpine3.23 AS gst-plugins-spotify
+FROM rust:1.99-alpine3.24 AS gst-plugins-spotify
 RUN apk add --update --no-cache git musl-dev pkgconf glib-dev glib-static gstreamer-dev
-# 0.14.3 + librespot 0.8.0 patch, see https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/merge_requests/2688
-ARG GST_PLUGINS_RS_VERSION=0.15.1
-# Currently a gst-plugins-rs fork is required for token-based access.
-# See https://github.com/mopidy/mopidy-spotify/tree/v5.0.0a3?tab=readme-ov-file#dependencies
+ARG GST_PLUGINS_RS_VERSION=0.15.4+fixup
 RUN set -eux; \
 	git clone -c 'advice.detachedHead=false' https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs.git; \
 	cd gst-plugins-rs; \
