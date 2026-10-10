@@ -17,10 +17,403 @@ upstreamLock:
     repo: https://github.com/mgoltzsche/kubemate-app-blueprints
     directory: /packages/webapp
     ref: main
-    commit: 704c9388e5e756f2ab03a117cc8280ce209a6c26
+    commit: b430c96e9c6d67f1147b784913a9e48d200c3a4f
 info:
   description: web application
 pipeline:
   mutators:
-    - image: gcr.io/kpt-fn/apply-setters:v0.2.0
+    - image: ghcr.io/kptdev/krm-functions-catalog/apply-setters:v0.3.0
       configPath: ./setters.yaml
+status:
+  conditions:
+    - type: Rendered
+      status: "True"
+      reason: RenderSuccess
+  renderStatus:
+    mutationSteps:
+      - image: ghcr.io/kptdev/krm-functions-catalog/apply-setters:v0.3.0
+        exitCode: 0
+        results:
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: metadata.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/app/deployment-patch.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: metadata.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/deployment.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: spec.template.spec.serviceAccountName
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/deployment.yaml
+          - message: set field value to "ghcr.io/mgoltzsche/mopidy:dev"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: spec.template.spec.containers[0].image
+              currentValue: ghcr.io/mgoltzsche/mopidy:dev
+              proposedValue: ghcr.io/mgoltzsche/mopidy:dev
+            file:
+              path: deploy/base/deployment.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: spec.template.spec.containers[0].ports[0].containerPort
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/deployment.yaml
+          - message: set field value to "/mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: spec.template.spec.containers[0].livenessProbe.httpGet.path
+              currentValue: /mopidy
+              proposedValue: /mopidy
+            file:
+              path: deploy/base/deployment.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: spec.template.spec.containers[0].livenessProbe.httpGet.port
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/deployment.yaml
+          - message: set field value to "/mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: spec.template.spec.containers[0].readinessProbe.httpGet.path
+              currentValue: /mopidy
+              proposedValue: /mopidy
+            file:
+              path: deploy/base/deployment.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: spec.template.spec.containers[0].readinessProbe.httpGet.port
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/deployment.yaml
+          - message: set field value to "mopidy-data"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: spec.template.spec.volumes[0].persistentVolumeClaim.claimName
+              currentValue: mopidy-data
+              proposedValue: mopidy-data
+            file:
+              path: deploy/base/deployment.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy-alarmclock
+            field:
+              path: spec.rules[0].http.paths[0].backend.service.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/ingress-alarmclock.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy-alarmclock
+            field:
+              path: spec.rules[0].http.paths[0].backend.service.port.number
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/ingress-alarmclock.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy-party
+            field:
+              path: spec.rules[0].http.paths[0].backend.service.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/ingress-party.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy-party
+            field:
+              path: spec.rules[0].http.paths[0].backend.service.port.number
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/ingress-party.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: metadata.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "Mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: metadata.annotations.kubemate.mgoltzsche.github.com/nav-title
+              currentValue: Mopidy
+              proposedValue: Mopidy
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: spec.rules[0].http.paths[0].backend.service.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: spec.rules[0].http.paths[0].backend.service.port.number
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "/mopidy/"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: spec.rules[0].http.paths[1].path
+              currentValue: /mopidy/
+              proposedValue: /mopidy/
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: spec.rules[0].http.paths[1].backend.service.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: spec.rules[0].http.paths[1].backend.service.port.number
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: spec.rules[0].http.paths[2].backend.service.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: spec.rules[0].http.paths[2].backend.service.port.number
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: spec.rules[0].http.paths[3].backend.service.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: networking.k8s.io/v1
+              kind: Ingress
+              name: mopidy
+            field:
+              path: spec.rules[0].http.paths[3].backend.service.port.number
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/ingress.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: kustomize.config.k8s.io/v1beta1
+              kind: Kustomization
+            field:
+              path: commonLabels.app.kubernetes.io/name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/kustomization.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: v1
+              kind: Service
+              name: mopidy
+            field:
+              path: metadata.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/service.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: v1
+              kind: Service
+              name: mopidy
+            field:
+              path: spec.ports[0].port
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/service.yaml
+          - message: set field value to "6680"
+            severity: info
+            resourceRef:
+              apiVersion: v1
+              kind: Service
+              name: mopidy
+            field:
+              path: spec.ports[0].targetPort
+              currentValue: "6680"
+              proposedValue: "6680"
+            file:
+              path: deploy/base/service.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: v1
+              kind: ServiceAccount
+              name: mopidy
+            field:
+              path: metadata.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/base/serviceaccount.yaml
+          - message: set field value to "mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: apps/v1
+              kind: Deployment
+              name: mopidy
+            field:
+              path: metadata.name
+              currentValue: mopidy
+              proposedValue: mopidy
+            file:
+              path: deploy/dev/deployment-patch.yaml
+          - message: set field value to "ghcr.io/mgoltzsche/mopidy"
+            severity: info
+            resourceRef:
+              apiVersion: skaffold/v4beta14
+              kind: Config
+              name: data
+            field:
+              path: build.artifacts[0].image
+              currentValue: ghcr.io/mgoltzsche/mopidy
+              proposedValue: ghcr.io/mgoltzsche/mopidy
+            file:
+              path: skaffold.yaml
