@@ -126,8 +126,6 @@ cat > /tmp/mopidy.conf <<-EOF
 	channel_id = ${MOPIDY_YOUTUBE_MUSICAPI_CHANNEL:-UCYwjcFiUg8PpWM45vpBUc3Q}
 	search_results = ${MOPIDY_YOUTUBE_MAX_SEARCH_RESULTS:-15}
 	playlist_max_videos = ${MOPIDY_YOUTUBE_MAX_VIDEOS:-20}
-	[ytmusic]
-	oauth_json = ${MOPIDY_YTMUSIC_OAUTH_JSON:-}
 	[soundcloud]
 	auth_token = ${MOPIDY_SOUNDCLOUD_AUTH_TOKEN:-}
 	explore_songs = ${MOPIDY_SOUNDCLOUD_EXPLORE_SONGS:-25}
