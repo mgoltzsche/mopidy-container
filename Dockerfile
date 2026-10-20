@@ -19,20 +19,19 @@ RUN set -eux; \
 	apk add --update --no-cache $BUILD_DEPS py3-pip py3-gst cairo gobject-introspection gst-plugins-good gst-plugins-bad sox openssl ca-certificates git bash jq; \
 	python3 -m pip install --break-system-packages \
 		setuptools==80.9.0 \
-		Mopidy==3.4.2 \
+		Mopidy==4.0.5 \
+		Mopidy-Mobile==1.11.0 \
 		PyGObject==3.58.1 \
-		Mopidy-Iris==3.70.0 \
+		Mopidy-Pibox==4.0.2 \
 		Mopidy-Autoplay==0.2.3 \
-		Mopidy-MPD==3.3.0 \
-		Mopidy-Local==3.3.0 \
-		Mopidy-SoundCloud==3.0.2 \
-		Mopidy-Podcast==3.0.1 \
-		Mopidy-SomaFM==2.0.2 \
-		Mopidy-TuneIn==1.1.0 \
-		Mopidy-Party==1.2.2 \
-		Mopidy-AlarmClock==0.1.9 \
+		Mopidy-MPD==4.0.1 \
+		Mopidy-Local==4.0.1 \
+		Mopidy-Podcast==4.0.0 \
+		Mopidy-SoundCloud==4.0.0 \
+		Mopidy-SomaFM==2.1.0 \
+		Mopidy-TuneIn==2.0.0 \
 		Mopidy-WebM3U==0.1.3 \
-		Mopidy-Spotify==5.0.0a3 \
+		Mopidy-Spotify==5.0.1 \
 		ytmusicapi==1.12.3 \
 		yt-dlp==2026.8.19; \
 	apk del --purge $BUILD_DEPS
