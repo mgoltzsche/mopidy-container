@@ -12,14 +12,15 @@ RUN cargo build --package gst-plugin-spotify --release
 
 
 # Build final mopidy container
-FROM python:3.14-alpine3.23
+# TODO: Upgrade to Mopidy 4 - blocked by Iris not supporting it, see https://github.com/jaedb/Iris/issues/999
+FROM python:3.14-alpine3.24
 RUN set -eux; \
 	BUILD_DEPS='python3-dev gcc musl-dev cairo-dev gobject-introspection-dev'; \
 	apk add --update --no-cache $BUILD_DEPS py3-pip py3-gst cairo gobject-introspection gst-plugins-good gst-plugins-bad sox openssl ca-certificates git bash jq; \
 	python3 -m pip install --break-system-packages \
 		setuptools==80.9.0 \
 		Mopidy==3.4.2 \
-		PyGObject==3.52.3 \
+		PyGObject==3.58.1 \
 		Mopidy-Iris==3.70.0 \
 		Mopidy-Autoplay==0.2.3 \
 		Mopidy-MPD==3.3.0 \
