@@ -1,7 +1,8 @@
 # Build gst-plugins-spotify (required by Mopidy-Spotify)
 FROM rust:1.99-alpine3.24 AS gst-plugins-spotify
 RUN apk add --update --no-cache git musl-dev pkgconf glib-dev glib-static gstreamer-dev
-ARG GST_PLUGINS_RS_VERSION=0.15.4+fixup
+# 0.15.4+fixup + gstspotify-auth CLI + additional logging
+ARG GST_PLUGINS_RS_VERSION=b2efbd4fdd9502d387c2f8e98ceb49ab34bc8b7a
 RUN set -eux; \
 	git clone -c 'advice.detachedHead=false' https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs.git; \
 	cd gst-plugins-rs; \
@@ -9,7 +10,6 @@ RUN set -eux; \
 WORKDIR /gst-plugins-rs
 ENV RUSTFLAGS='-C target-feature=-crt-static'
 RUN cargo build --package gst-plugin-spotify --release
-
 
 # Build final mopidy container
 # TODO: Upgrade to Mopidy 4 - blocked by Iris not supporting it, see https://github.com/jaedb/Iris/issues/999
@@ -54,6 +54,7 @@ ARG MOPIDY_SUBIDY_VERSION=fa3b21216d1a3b937e926d289f8f18f8277b6cc7
 RUN python3 -m pip install git+https://github.com/mgoltzsche/mopidy-subidy@$MOPIDY_SUBIDY_VERSION
 
 COPY --from=gst-plugins-spotify /gst-plugins-rs/target/release/libgstspotify.so /usr/lib/gstreamer-1.0/
+COPY --from=gst-plugins-spotify /gst-plugins-rs/target/release/gstspotify-auth /usr/local/bin/
 
 COPY conf /etc/mopidy/extensions.d
 RUN set -ex; \

@@ -27,3 +27,14 @@ run-snapcast-compose: ## Run compose project with snapcast.
 clean-data: ## Delete temporary mopidy data.
 	docker run --rm -v "`pwd`:/src" -w /src alpine:3.18 rm -rf data
 
+##@ 3rd Party Service Authentication
+
+.PHONY: spotify-auth
+spotify-auth: SKAFFOLD_OPTS=-t dev
+spotify-auth: image
+	mkdir -p data
+	docker run --rm --network=host -u `id -u`:`id -g` \
+		-v "`pwd`/data:/var/lib/mopidy" \
+		--entrypoint=/usr/local/bin/gstspotify-auth \
+		ghcr.io/mgoltzsche/mopidy:dev \
+		/var/lib/mopidy/spotify/credentials-cache
