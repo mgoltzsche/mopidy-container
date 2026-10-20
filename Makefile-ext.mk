@@ -16,6 +16,11 @@ run-mopidy: image ## Run mopidy container simply using docker.
 		-e MOPIDY_SUBIDY_URL=http://localhost:8337/subsonic \
 		-e MOPIDY_WEBM3U_ENABLED=false \
 		-e MOPIDY_WEBM3U_SEED_M3U='http://localhost:8337/m3u/playlists/index.m3u?uri-format=subidy:song:3$$id' \
+		-e MOPIDY_SPOTIFY_ENABLED=false \
+		-e MOPIDY_SPOTIFY_CLIENT_ID=$$MOPIDY_SPOTIFY_CLIENT_ID \
+		-e MOPIDY_SPOTIFY_CLIENT_SECRET=$$MOPIDY_SPOTIFY_CLIENT_SECRET \
+		-e MOPIDY_DEBUG=3 \
+		-e MOPIDY_OPTS=-v \
 		ghcr.io/mgoltzsche/mopidy:dev
 
 .PHONY: run-snapcast-compose
