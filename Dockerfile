@@ -33,8 +33,8 @@ RUN set -eux; \
 		Mopidy-AlarmClock==0.1.9 \
 		Mopidy-WebM3U==0.1.3 \
 		Mopidy-Spotify==5.0.0a3 \
-		ytmusicapi==1.11.5 \
-		yt-dlp==2026.2.21; \
+		ytmusicapi==1.12.3 \
+		yt-dlp==2026.8.19; \
 	apk del --purge $BUILD_DEPS
 
 # Mopidy-Youtube==3.7
