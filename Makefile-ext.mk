@@ -25,7 +25,7 @@ run-snapcast-compose: ## Run compose project with snapcast.
 
 .PHONY: clean-data
 clean-data: ## Delete temporary mopidy data.
-	docker run --rm -v "`pwd`:/src" -w /src alpine:3.18 rm -rf data
+	docker run --rm -v "`pwd`:/src" -w /src alpine:3.24 rm -rf data
 
 ##@ 3rd Party Service Authentication
 
