@@ -31,10 +31,13 @@ RUN set -eux; \
 		Mopidy-SomaFM==2.1.0 \
 		Mopidy-TuneIn==2.0.0 \
 		Mopidy-WebM3U==0.1.3 \
-		Mopidy-Spotify==5.0.1 \
 		ytmusicapi==1.12.3 \
 		yt-dlp==2026.8.19; \
 	apk del --purge $BUILD_DEPS
+
+# Mopidy-Spotify==5.0.1+authpatch
+ARG MOPIDY_SPOTIFY_VERSION=994b854b3d261210af2053d4fa586d08eae7a79c
+RUN python3 -m pip install git+https://github.com/mopidy/mopidy-spotify.git@$MOPIDY_SPOTIFY_VERSION
 
 # Mopidy-Youtube==3.7
 ARG MOPIDY_YOUTUBE_VERSION=f14535e6aeec19d5a581aebe4b8143211b462cc4 # 3.7 + ytmusicapi auth patch
