@@ -4,8 +4,8 @@
 
 KPT_IMAGE ?= ghcr.io/kptdev/kpt:v1.0.1
 KPT_PKG_UPDATE_STRATEGY ?= resource-merge
-YQ_IMAGE ?= mikefarah/yq:4.54.1
-SKAFFOLD_IMAGE ?= gcr.io/k8s-skaffold/skaffold:v2.25.0
+YQ_IMAGE ?= mikefarah/yq:4.55.1
+SKAFFOLD_IMAGE ?= gcr.io/k8s-skaffold/skaffold:v2.26.0
 SKAFFOLD_OPTS ?=
 KUBECONFIG ?= $$HOME/.kube/config
 
@@ -73,18 +73,17 @@ help: ## Display this help.
 ##@ Release
 
 .PHONY: push-image
-push-image: REGISTRY ?= ghcr.io
-push-image: SKAFFOLD_OPTS += --profile=release --default-repo=$(REGISTRY)
-push-image: skaffold-build ## Build and push the multi-arch image(s).
+push-image: SKAFFOLD_OPTS += --profile=release -t '$(VERSION)'
+push-image: require-version skaffold-build ## Build and push the multi-arch image(s) tagged with the specified VERSION.
 
 .PHONY: binfmt-config
 binfmt-config: ## Enable multi-arch support on the host.
 	$(DOCKER) run --rm --privileged multiarch/qemu-user-static:7.2.0-1 --reset -p yes
 
-.PHONY: release ## Build and push multi-arch image
-release: SKAFFOLD_OPTS += -t '$(VERSION)'
-release: require-version require-clean-worktree manifest-image binfmt-config push-image
-	make push-image VERSION=latest REGISTRY=$(REGISTRY)
+.PHONY: release
+release: require-version require-clean-worktree manifest-image binfmt-config ## Build and push multi-arch image tagged with VERSION and "latest".
+	$(MAKE) push-image VERSION=$(VERSION)
+	$(MAKE) push-image VERSION=latest
 
 .PHONY: manifest-image
 manifest-image: set-version render
