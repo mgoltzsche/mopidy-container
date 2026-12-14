@@ -5,6 +5,7 @@
 KPT_IMAGE ?= ghcr.io/kptdev/kpt:v1.0.1
 KPT_PKG_UPDATE_STRATEGY ?= resource-merge
 YQ_IMAGE ?= mikefarah/yq:4.55.1
+QEMU_IMAGE ?= tonistiigi/binfmt:qemu-v10.2.3
 SKAFFOLD_IMAGE ?= gcr.io/k8s-skaffold/skaffold:v2.26.0
 SKAFFOLD_OPTS ?=
 KUBECONFIG ?= $$HOME/.kube/config
@@ -78,7 +79,7 @@ push-image: require-version skaffold-build ## Build and push the multi-arch imag
 
 .PHONY: binfmt-config
 binfmt-config: ## Enable multi-arch support on the host.
-	$(DOCKER) run --rm --privileged multiarch/qemu-user-static:7.2.0-1 --reset -p yes
+	$(DOCKER) run --rm --privileged $(QEMU_IMAGE) --install all
 
 .PHONY: release
 release: require-version require-clean-worktree manifest-image binfmt-config ## Build and push multi-arch image tagged with VERSION and "latest".
