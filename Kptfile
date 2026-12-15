@@ -70,7 +70,7 @@ status:
               proposedValue: mopidy
             file:
               path: deploy/base/deployment.yaml
-          - message: set field value to "ghcr.io/mgoltzsche/mopidy:dev"
+          - message: set field value to "ghcr.io/mgoltzsche/mopidy:0.20.0"
             severity: info
             resourceRef:
               apiVersion: apps/v1
@@ -78,8 +78,8 @@ status:
               name: mopidy
             field:
               path: spec.template.spec.containers[0].image
-              currentValue: ghcr.io/mgoltzsche/mopidy:dev
-              proposedValue: ghcr.io/mgoltzsche/mopidy:dev
+              currentValue: ghcr.io/mgoltzsche/mopidy:0.20.0
+              proposedValue: ghcr.io/mgoltzsche/mopidy:0.20.0
             file:
               path: deploy/base/deployment.yaml
           - message: set field value to "6680"
